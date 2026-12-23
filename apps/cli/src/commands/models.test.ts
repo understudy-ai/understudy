@@ -135,6 +135,8 @@ describe("runModelsCommand", () => {
 		expect(output).toContain("google (env api key):");
 		expect(output).toContain("openai-codex (env api key):");
 		expect(output).toContain("openai (no auth):");
+		expect(output).toContain("minimax/MiniMax-M4");
+		expect(output).toContain("minimax/MiniMax-M3");
 		expect(output).toContain("openai-codex/gpt-5.4  [default]");
 	});
 });

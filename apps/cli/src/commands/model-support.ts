@@ -31,6 +31,7 @@ export const BUILTIN_MODELS: Record<string, string[]> = {
 	],
 	minimax: [
 		"MiniMax-M3",
+		"MiniMax-M4",
 		"MiniMax-M2.7",
 		"MiniMax-M2.7-highspeed",
 	],
