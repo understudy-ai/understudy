@@ -71,7 +71,8 @@ vi.mock("ws", () => ({
 	default: wsMocks.MockWebSocket,
 }));
 
-vi.mock("@mariozechner/pi-coding-agent", () => ({
+vi.mock("@mariozechner/pi-coding-agent", async (importOriginal) => ({
+	...await importOriginal<typeof import("@mariozechner/pi-coding-agent")>(),
 	SessionManager: {
 		list: vi.fn(async () => []),
 		listAll: vi.fn(async () => []),

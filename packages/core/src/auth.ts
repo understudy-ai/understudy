@@ -5,9 +5,10 @@
 
 import {
 	AuthStorage,
-	ModelRegistry,
+	type ModelRegistry,
 	type AuthCredential,
 } from "@mariozechner/pi-coding-agent";
+import { UnderstudyModelRegistry } from "./model-registry.js";
 import { getModel, type Model } from "@mariozechner/pi-ai";
 import { join } from "node:path";
 import { readResolvedCredentialMap, type StoredCredential } from "./auth-records.js";
@@ -152,14 +153,14 @@ export class AuthManager {
 		const authPath = join(dir, "auth.json");
 		const modelsPath = join(dir, "models.json");
 		const authStorage = AuthStorage.create(authPath);
-		const modelRegistry = new ModelRegistry(authStorage, modelsPath);
+		const modelRegistry = new UnderstudyModelRegistry(authStorage, modelsPath);
 		return new AuthManager(authStorage, modelRegistry);
 	}
 
 	/** Create an in-memory AuthManager (for testing) */
 	static inMemory(): AuthManager {
 		const authStorage = AuthStorage.inMemory();
-		const modelRegistry = new ModelRegistry(authStorage);
+		const modelRegistry = new UnderstudyModelRegistry(authStorage);
 		return new AuthManager(authStorage, modelRegistry);
 	}
 
@@ -285,7 +286,7 @@ export function prepareRuntimeAuthContext(
 		envProviders.push(provider);
 	}
 
-	const modelRegistry = new ModelRegistry(authStorage, modelsPath);
+	const modelRegistry = new UnderstudyModelRegistry(authStorage, modelsPath);
 	return {
 		authStorage,
 		modelRegistry,

@@ -83,7 +83,8 @@ vi.mock("@understudy/tools", () => ({
 	},
 }));
 
-vi.mock("@mariozechner/pi-coding-agent", () => ({
+vi.mock("@mariozechner/pi-coding-agent", async (importOriginal) => ({
+	...await importOriginal<typeof import("@mariozechner/pi-coding-agent")>(),
 	InteractiveMode: class {
 		constructor(session: unknown, options: unknown) {
 			mocks.interactiveCtor(session, options);
